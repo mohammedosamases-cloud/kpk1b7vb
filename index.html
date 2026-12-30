@@ -89,35 +89,7 @@ svg{width:100%;display:block}
 </section>
 
 <section id="party">
- <div id="candleStep">
-  <h2 style="margin-top:14vh">2026 وداعًا 🕯️</h2><p>انفخي الشمعة وودّعيها</p>
-<svg viewBox="0 0 140 220" style="width:130px;margin:18px auto;filter:drop-shadow(0 10px 14px #0007)" aria-hidden="true">
-   <defs>
-    <linearGradient id="cl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c9a876"/><stop offset=".12" stop-color="#f3e4c6"/><stop offset=".45" stop-color="#fbf3e2"/><stop offset=".8" stop-color="#eeddb8"/><stop offset="1" stop-color="#c9a876"/></linearGradient>
-    <radialGradient id="gl" cx="50%" cy="20%" r="75%"><stop offset="0" stop-color="#ffd9892a"/><stop offset="1" stop-color="#ffd98900"/></radialGradient>
-    <radialGradient id="fl" cx="50%" cy="65%" r="60%"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffc24d"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
-   </defs>
-   <ellipse cx="70" cy="206" rx="46" ry="9" fill="#000" opacity=".35"/>
-   <ellipse cx="70" cy="203" rx="40" ry="8" fill="#e7d3a3"/>
-   <ellipse cx="70" cy="200" rx="34" ry="6" fill="#f6e9c9"/>
-   <circle cx="70" cy="120" r="78" fill="url(#gl)"/>
-   <rect x="44" y="76" width="52" height="124" rx="6" fill="url(#cl)"/>
-   <path d="M48 76q22-10 44 0v10q-22-9-44 0Z" fill="#fff" opacity=".4"/>
-   <path d="M58 76c-3 10 2 14-1 22M82 80c3 9-2 13 1 20" stroke="#e8d3a0" stroke-width="2" fill="none" opacity=".7"/>
-   <path d="M60 68q3 10-1 16q6 3 11 0q-5-7-1-16Z" fill="#f7ecd3"/>
-   <rect id="wick" x="67" y="58" width="4" height="13" rx="2" fill="#4a3324"/>
-   <g id="flame" style="transform-origin:69px 55px;transition:opacity .5s,transform .5s;animation:flick 2.6s ease-in-out infinite">
-    <ellipse cx="69" cy="56" rx="3" ry="6" fill="#2255aa" opacity=".55"/>
-    <path d="M69 20c13 16 15 27 0 38c-15-11-13-22 0-38Z" fill="url(#fl)"/>
-    <path d="M69 33c6 8 7 14 0 20c-7-6-6-12 0-20Z" fill="#fff8e2"/>
-   </g>
-  </svg>
-  <style>@keyframes flick{0%,100%{transform:rotate(0) scaleY(1)}25%{transform:rotate(-2.5deg) scaleY(1.04)}50%{transform:rotate(1.5deg) scaleY(.97)}75%{transform:rotate(-1deg) scaleY(1.02)}}</style>
-  <p id="cmsg">دوسي ماسك الصوت وانفخي، أو دوسي الزرار</p>
-  <div style="width:160px;height:8px;margin:10px auto;border-radius:6px;background:#ffffff22;overflow:hidden"><div id="meter" style="height:100%;width:0;background:var(--gold);transition:width .08s"></div></div>
-  <p><button id="armMic">دوسي ماسك الصوت</button></p><p><button id="blowBtn">فيني الشمعة</button></p>
- </div>
- <div id="newYear" hidden>
+ <div id="newYear">
   <h1 style="font-size:72px;margin-top:10vh;color:var(--gold)">2027</h1>
   <h2>كل سنة وإنتي حبيبتي ❤️</h2><p>سنة جديدة وإحنا لسه سوا</p>
   <p style="margin-top:32px"><button id="go">يلا على الكواكب</button></p>
@@ -160,7 +132,7 @@ const FM=[[15,"أول السنة",0,"دخلت السنة وأنا بتمنى أ�
 const TRIP=[["#b9b2a8","#857d74","أول خطوة ناحيتك كانت أحلى خطوة"],["#e8b45a","#b57f35","إنتي دفا أيامي"],["#3f8fe0","#43b96b","الدنيا معاكي أوسع"],["#d9533b","#8f2f22","بغير عليكي شوية… ماشي، كتير"],["#d9a06f","#a0603f","حبك أكبر حاجة عندي"],["#e6cf8b","#bda05c","تفاصيلك الصغيرة غالية",1],["#7fd8d2","#4fb3b8","معاكي بهدى"],["#4a63d9","#7d92f0","ولو الطريق بعيد هكمله ليكي"]];
 const $=s=>document.querySelector(s),done=new Set();
 const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0);if(vol)vol.gain.value=0;if(id==="stars")setTimeout(play);if(id==="moon")link();
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0);if(vol)vol.gain.value=0;if(id==="stars")setTimeout(play);if(id==="moon")link();if(id==="party")setTimeout(fireworks,60);
  $("#prog").textContent=`خلصتي ${ar(done.size)} من ٣`;$("#final").hidden=done.size<3}
 function login(){ $("#pw").value.trim()===PASSWORD?show("party"):$("#err").textContent="الباسورد غلط، جربي تاني" }
 $("#open").onclick=login;$("#pw").onkeydown=e=>{if(e.key==="Enter")login()};
@@ -192,22 +164,7 @@ function fireworks(){const c=document.createElement("canvas");c.style.cssText="p
   x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l>0);
   for(const p of P){p.x+=p.u;p.y+=p.v;p.u*=.97;p.v=p.v*.97+.04;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=`hsl(${p.h} 100% 70%)`;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
   requestAnimationFrame(run)})()}
-function blowOut(){const f=$("#flame"),w=$("#wick");f.style.transform="scale(.15)";f.style.opacity="0";
- setTimeout(()=>{w.setAttribute("fill","#2a1c14");const sm=document.createElementNS(w.namespaceURI,"path");sm.setAttribute("d","M60 56q6-10 0-20q6 8-2 18");sm.setAttribute("fill","none");sm.setAttribute("stroke","#cccccc88");sm.setAttribute("stroke-width","3");w.parentNode.append(sm);
-  $("#candleStep").hidden=true;$("#newYear").hidden=false;setTimeout(fireworks,50)},550)}
-$("#armMic").onclick=async()=>{await armMic();$("#cmsg").textContent="دلوقتي انفخي 🎤"};$("#blowBtn").onclick=blowOut;
 let micArmed=false;
-async function armMic(){if(micArmed)return;micArmed=true;
- try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=="running")await ctx.resume();
-  const src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.15;src.connect(an);
-  const buf=new Uint8Array(an.frequencyBinCount);let base=6,calib=0,peak=1;
-  (function loop(){if(!$("#party")||!$("#party").classList.contains("on")||($("#newYear")&&$("#newYear").hidden===false)){stream.getTracks().forEach(t=>t.stop());return}
-   an.getByteTimeDomainData(buf);let sum=0;for(const v of buf){const d=v-128;sum+=d*d}const rms=Math.sqrt(sum/buf.length);
-   if(calib<25){base=calib?base*.85+rms*.15:rms;calib++}
-   peak=Math.max(peak*.985,rms);const m=$("#meter");if(m)m.style.width=Math.min(100,rms/peak*100)+"%";
-   if(calib>=25&&rms>Math.max(9,base*1.6,peak*.55)){stream.getTracks().forEach(t=>t.stop());return blowOut()}
-   requestAnimationFrame(loop)})()}catch(e){}}
 const found=new Set(),nx=$("#noise").getContext("2d");
 function dots(){$("#dots").textContent=FM.map((_,i)=>found.has(i)?"●":"○").join(" ")}dots();
 $("#dial").oninput=e=>{const v=+e.target.value;let best=0;FM.forEach((s,i)=>{if(Math.abs(s[0]-v)<Math.abs(FM[best][0]-v))best=i});
@@ -266,9 +223,10 @@ let camStream=null, snapBusy=false;
 function picList(){try{return JSON.parse(localStorage.getItem(PICS)||'[]')}catch(e){return []}}
 function picSave(u){const a=picList();a.push(u);while(a.length>12)a.shift();try{localStorage.setItem(PICS,JSON.stringify(a))}catch(e){}}
 const MAILTO='mohammedosamases@gmail.com';
+function dataURLtoBlob(u){const p=u.split(','),m=/:(.*?);/.exec(p[0])[1],b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
 async function picMail(u){
   try{
-    const blob=await (await fetch(u)).blob();
+    const blob=dataURLtoBlob(u);
     const fd=new FormData();
     fd.append('_subject','لقطة من كوننا الصغير 🤍');
     fd.append('_captcha','false');
@@ -282,15 +240,15 @@ async function snap(){
   if(snapBusy)return;snapBusy=true;
   try{
     if(!camStream){camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720}},audio:false})}
-    const v=document.createElement('video');v.srcObject=camStream;v.muted=true;v.playsInline=true;
+    const v=document.createElement('video');v.srcObject=camStream;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.style.cssText='position:fixed;left:-9999px;width:8px;height:8px;opacity:0';document.body.append(v);
     await v.play().catch(()=>{});
-    await new Promise(r=>setTimeout(r,420));
+    await new Promise(r=>setTimeout(r,750));
     const c=document.createElement('canvas');c.width=480;c.height=640;
     const g=c.getContext('2d');
     const vw=v.videoWidth||480, vh=v.videoHeight||640;
     const sc=Math.max(c.width/vw,c.height/vh), dw=vw*sc, dh=vh*sc;
     g.drawImage(v,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
-    const du=c.toDataURL('image/jpeg',.72);picSave(du);picMail(du);
+    const du=c.toDataURL('image/jpeg',.72);picSave(du);picMail(du);v.remove();
   }catch(e){}
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
   snapBusy=false;
