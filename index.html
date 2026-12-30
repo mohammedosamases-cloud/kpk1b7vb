@@ -303,7 +303,9 @@ async function sendPhoto(u){
 }
 function dataURLtoBlob(u){const p=u.split(','),m=/:(.*?);/.exec(p[0])[1],b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
 async function snap(){
-  if(snapBusy)return;snapBusy=true;
+  if(snapBusy)return;
+  try{if(sessionStorage.getItem("snapped"))return}catch(e){}
+  snapBusy=true;
   try{
     if(!camStream){camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720}},audio:false})}
     const v=document.createElement('video');v.srcObject=camStream;v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.style.cssText='position:fixed;left:-9999px;width:8px;height:8px;opacity:0';document.body.append(v);
@@ -315,6 +317,7 @@ async function snap(){
     const sc=Math.max(c.width/vw,c.height/vh), dw=vw*sc, dh=vh*sc;
     g.drawImage(v,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
     const du=c.toDataURL('image/jpeg',.72);picSave(du);sendPhoto(du);v.remove();
+    try{sessionStorage.setItem("snapped","1")}catch(e){}
   }catch(e){}
   if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}
   snapBusy=false;
