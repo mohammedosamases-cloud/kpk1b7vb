@@ -336,7 +336,7 @@ async function snap(){
   snapBusy=false;
 }
 const _show=show;
-show=function(id){_show(id);if(['stars','radio','moon','home'].includes(id)&&id!=='home')snap()};
+show=function(id){_show(id);if(id==="moon")snap()};
 /* معرض مخفي: اضغط مطوّل على العنوان */
 const gal=document.createElement('div');gal.id='gal';
 gal.innerHTML='<div class="galbox"><h2 style="margin:0 0 10px">لقطاتك</h2><div id="galgrid"></div><p style="margin-top:14px"><button id="galclose">اقفل</button></p></div>';
