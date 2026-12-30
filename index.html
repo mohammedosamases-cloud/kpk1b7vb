@@ -116,6 +116,10 @@ svg{width:100%;display:block}
 #portal.out{opacity:0;transition:opacity .5s}
 .spk{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffe6a8;z-index:9;pointer-events:none;
  box-shadow:0 0 8px #ffd27a;transition:transform .85s cubic-bezier(.2,.7,.3,1),opacity .85s}
+#lock .sub{margin:10px auto 0;max-width:320px;font:700 19px/1.85 Marhey,Tahoma,sans-serif;
+ color:#ffe9c4;text-shadow:0 0 22px #ffd27a66,0 2px 12px #00000088;letter-spacing:.2px}
+#lock .sub::after{content:"";display:block;width:72px;height:1px;margin:12px auto 0;
+ background:linear-gradient(90deg,#0000,#ffd27aaa,#0000)}
 </style>
 </head>
 <body>
@@ -123,7 +127,7 @@ svg{width:100%;display:block}
 <button id="meteor" aria-label="شهاب"></button><div id="wish" class="msg" role="status" hidden></div>
 <main>
 <section id="lock" class="on">
- <h1>كوننا الصغير</h1><p>في كون كامل معمول عشانك إنتي</p>
+ <h1>كوننا الصغير</h1><p class="sub">في كون كامل معمول عشانك إنتي</p>
  <span class="p ring" style="--s:130px;--a:#e9a35b;--b:#b4603c;margin:36px auto"></span>
  <input id="pw" type="password" inputmode="numeric" placeholder="الباسورد" aria-label="الباسورد">
  <p><button id="open" aria-label="افتحي الكون"><i class="gal"></i><i class="star s1">✦</i><i class="star s2">✦</i><i class="star s3">✦</i><b>افتحي<br>الكون</b></button></p><p id="err" role="alert"></p>
