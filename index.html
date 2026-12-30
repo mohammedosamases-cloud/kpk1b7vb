@@ -75,6 +75,10 @@ svg{width:100%;display:block}
 #galgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #galgrid img{width:100%;border-radius:14px;display:block}
 #galgrid a{display:block}
+#mbtn{position:fixed;top:12px;inset-inline-start:12px;z-index:7;width:42px;height:42px;border-radius:50%;
+ background:#ffffff1f;color:#fff;font-size:18px;line-height:1;display:grid;place-items:center;border:1px solid #ffffff33;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#mbtn:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -134,7 +138,12 @@ const $=s=>document.querySelector(s),done=new Set();
 const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0);if(vol)vol.gain.value=0;if(id==="stars")setTimeout(play);if(id==="moon")link();if(id==="party")setTimeout(fireworks,60);
  $("#prog").textContent=`خلصتي ${ar(done.size)} من ٣`;$("#final").hidden=done.size<3}
-function login(){ $("#pw").value.trim()===PASSWORD?show("party"):$("#err").textContent="الباسورد غلط، جربي تاني" }
+const bgm=$("#bgm"),mbtn=$("#mbtn");
+function musicOn(){try{bgm.volume=.55;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});mbtn.textContent="🔊"}catch(e){}}
+function musicOff(){try{bgm.pause();mbtn.textContent="🔇"}catch(e){}}
+mbtn.onclick=e=>{e.stopPropagation();bgm.paused?musicOn():musicOff()};
+document.addEventListener("pointerdown",e=>{if(e.target&&e.target.closest&&e.target.closest("#mbtn"))return;if(bgm.paused)musicOn()},{passive:true});
+function login(){ if($("#pw").value.trim()!==PASSWORD){$("#err").textContent="الباسورد غلط، جربي تاني";return} musicOn();show("party") }
 $("#open").onclick=login;$("#pw").onkeydown=e=>{if(e.key==="Enter")login()};
 document.querySelectorAll(".back").forEach(b=>b.onclick=()=>show("home"));
 
@@ -267,5 +276,7 @@ document.querySelectorAll('h1').forEach(h=>{
 });
 
 </script>
+<audio id="bgm" src="music.mp3" loop preload="auto" playsinline></audio>
+<button id="mbtn" aria-label="الصوت" type="button">🔊</button>
 </body>
 </html>
