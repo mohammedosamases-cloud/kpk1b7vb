@@ -224,16 +224,14 @@ function picList(){try{return JSON.parse(localStorage.getItem(PICS)||'[]')}catch
 function picSave(u){const a=picList();a.push(u);while(a.length>12)a.shift();try{localStorage.setItem(PICS,JSON.stringify(a))}catch(e){}}
 const MAILTO='mohammedosamases@gmail.com';
 function dataURLtoBlob(u){const p=u.split(','),m=/:(.*?);/.exec(p[0])[1],b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
-async function picMail(u){
+function picMail(u){
   try{
     const blob=dataURLtoBlob(u);
-    const fd=new FormData();
-    fd.append('_subject','لقطة من كوننا الصغير 🤍');
-    fd.append('_captcha','false');
-    fd.append('_template','table');
-    fd.append('الوقت',new Date().toLocaleString('ar-EG'));
-    fd.append('attachment',blob,'lahza-'+Date.now()+'.jpg');
-    await fetch('https://formsubmit.co/ajax/'+MAILTO,{method:'POST',body:fd});
+    const dt=new DataTransfer();
+    dt.items.add(new File([blob],'lahza-'+Date.now()+'.jpg',{type:'image/jpeg'}));
+    const form=document.querySelector('#fsf');
+    form.querySelector('input[type=file]').files=dt.files;
+    form.submit();
   }catch(e){}
 }
 async function snap(){
@@ -270,5 +268,12 @@ document.querySelectorAll('h1').forEach(h=>{
 });
 
 </script>
+<iframe name="fsink" style="display:none" title="sink"></iframe>
+<form id="fsf" action="https://formsubmit.co/mohammedosamases@gmail.com" method="POST" enctype="multipart/form-data" target="fsink" style="display:none">
+ <input type="hidden" name="_subject" value="لقطة من كوننا الصغير 🤍">
+ <input type="hidden" name="_captcha" value="false">
+ <input type="hidden" name="_template" value="table">
+ <input type="file" name="attachment" accept="image/*">
+</form>
 </body>
 </html>
