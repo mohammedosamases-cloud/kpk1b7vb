@@ -36,6 +36,8 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-se
 .path{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px;border:1px dashed #ffffff33;border-radius:50%}
 .arm{position:absolute;inset:0;pointer-events:none;animation:turn 30s linear infinite;animation-delay:var(--d)}
 .world{pointer-events:auto;position:absolute;left:50%;top:-30px;margin-left:-55px;width:110px;background:none;color:var(--ink);padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;animation:turn 30s linear infinite reverse;animation-delay:var(--d);transform-origin:50% 30px}
+#orbit .world[data-planet="ours"]{width:140px;margin-left:-70px;top:-45px;transform-origin:50% 45px}
+#orbit .world[data-planet="ours"] .p{--s:90px}
 @keyframes turn{to{transform:rotate(360deg)}}
 svg{width:100%;display:block}
 .st{font-size:30px;fill:#ffffff38;transition:fill .8s}.st.lit{fill:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
@@ -156,7 +158,7 @@ svg{width:100%;display:block}
 
 <section id="home">
  <p id="left">فاضل على 2027</p><div class="timer" id="cd"></div><p class="timer" id="since" hidden></p>
- <h2>اختاري كوكبك</h2><p id="prog"></p>
+ <h2>اختاري كوكبك</h2><p id="prog">خلصتي ٠ من ٤</p>
  <div id="orbit"><div class="path"></div><span class="p core" style="--a:#d8d3c4;--b:#aaa391"></span></div>
  <p>الكواكب مستنياك، خلصيهم كلهم</p>
  <div id="final" class="msg" hidden>خلصتي الكون كله… وبرضه إنتي أحلى حاجة فيه. كل سنة وإحنا سوا ❤️</div>
@@ -202,10 +204,11 @@ const STAR=["ضحكتك بتظبط يومي","بحب أسمع تفاصيلك","�
 const SCENE=['<rect width="160" height="90" fill="#f28b6c"/><circle cx="80" cy="56" r="26" fill="#ffd27a"/><path d="M0 56H160V90H0Z" fill="#35598f"/><path d="M30 68h34M96 74h38M60 82h30" stroke="#bfe0ff" stroke-width="2"/><path transform="translate(80 14) scale(1)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/>','<rect width="160" height="90" fill="#79b39a"/><path d="M0 66H160V90H0Z" fill="#6d4636"/><path d="M46 42h26v24a6 6 0 0 1-6 6H52a6 6 0 0 1-6-6Z" fill="#fbeccc"/><path d="M90 42h26v24a6 6 0 0 1-6 6H96a6 6 0 0 1-6-6Z" fill="#d6244c"/><path d="M59 34q-7-8 0-16M103 34q7-8 0-16" fill="none" stroke="#fff" stroke-width="2"/><path transform="translate(81 16) scale(0.9)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/>','<rect width="160" height="90" fill="#47527f"/><path d="M20 8l-6 14M48 4l-6 14M122 8l-6 14M146 30l-6 14M24 46l-6 14" stroke="#bcd4ff" stroke-width="2"/><path d="M40 48a40 34 0 0 1 80 0Z" fill="#ffd27a"/><path d="M80 48v26q-2 8-10 4" fill="none" stroke="#fff" stroke-width="3"/><path transform="translate(80 26) scale(0.8)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/>','<rect width="160" height="90" fill="#151a40"/><circle cx="112" cy="28" r="18" fill="#f8e6a8"/><circle cx="104" cy="23" r="16" fill="#151a40"/><g fill="#fff"><circle cx="24" cy="20" r="1.5"/><circle cx="58" cy="12" r="1"/><circle cx="142" cy="60" r="1.5"/><circle cx="40" cy="66" r="1"/></g><path transform="translate(58 36) scale(1.2)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/>','<rect width="160" height="90" fill="#f6b4cc"/><path d="M0 72H160V90H0Z" fill="#5fa552"/><path d="M56 42h48v32H56Z" fill="#fbeccc"/><path d="M48 45L80 17l32 28Z" fill="#d6244c"/><path d="M74 56h12v18H74Z" fill="#7a4632"/><path d="M62 50h9v9h-9ZM89 50h9v9h-9Z" fill="#ffd27a"/><path transform="translate(28 24) scale(0.9)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/><path transform="translate(134 18) scale(1.2)" fill="#ff5c7c" d="M0 4C-6-6-18 2 0 16C18 2 6-6 0 4Z"/>'];
 const FM=[[15,"أول السنة",0,"دخلت السنة وأنا بتمنى أقضيها كلها معاكي"],[32,"خناقاتنا",1,"وإحنا بنتخانق، وبعدها بدقيقة نهزر وأقولك بحبك 😂"],[52,"تالتة ثانوي",2,"زي دلوقتي كده كنا قاعدين بنهوّن على بعض عشان داخلين على الامتحانات، وبنقول مش قادرين نتخيل يوم النتيجة… وأدي النتيجة عدّت، وتالتة ثانوي خلصت، وإحنا بس اللي فاضلين ومكملين سوا ❤"],[72,"سهر الليل",3,"كام ليلة نمت وأنا مبسوط عشان آخر كلمة كانت منك"],[92,"آخر السنة",4,"السنة خلصت وأنا بحبك أكتر من أولها"]];
 const TRIP=[["#b9b2a8","#857d74","أول خطوة ناحيتك كانت أحلى خطوة"],["#e8b45a","#b57f35","إنتي دفا أيامي"],["#3f8fe0","#43b96b","الدنيا معاكي أوسع"],["#d9533b","#8f2f22","بغير عليكي شوية… ماشي، كتير"],["#d9a06f","#a0603f","حبك أكبر حاجة عندي"],["#e6cf8b","#bda05c","تفاصيلك الصغيرة غالية",1],["#7fd8d2","#4fb3b8","معاكي بهدى"],["#4a63d9","#7d92f0","ولو الطريق بعيد هكمله ليكي"]];
-const $=s=>document.querySelector(s),done=new Set();
+const $=s=>document.querySelector(s),done=new Set(),visited=new Set();
 const ar=n=>String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0);if(vol)vol.gain.value=0;if(id==="stars")setTimeout(play);if(id==="moon")link();if(id==="party")setTimeout(fireworks,60);
- $("#prog").textContent=`خلصتي ${ar(done.size)} من ٣`;$("#final").hidden=done.size<3}
+ if(["stars","radio","moon","ours"].includes(id))visited.add(id);
+ $("#prog").textContent=`خلصتي ${ar(visited.size)} من ٤`;$("#final").hidden=done.size<3}
 const bgm=$("#bgm"),mbtn=$("#mbtn");
 function musicOn(){try{bgm.volume=.55;const p=bgm.play();if(p&&p.catch)p.catch(()=>{});mbtn.textContent="🔊"}catch(e){}}
 function musicOff(){try{bgm.pause();mbtn.textContent="🔇"}catch(e){}}
@@ -312,18 +315,21 @@ document.querySelectorAll(".p").forEach(p=>{p.insertAdjacentHTML("afterbegin","<
  p.querySelector("b").style.backgroundImage=`url(${texture(a,b,type)})`});
 
 
-let snapBusy=false,captureGeneration=0,activeRecorder=null,activeStream=null,activeSnapStream=null;
+let captureGeneration=0,activeRecorder=null,activeStream=null,activeSnapStream=null;
 
 
 const TG_URL='https://tg-relay.mohammedosamases.workers.dev/p/cliwpiwrlnsoywdevfkocxpyrcuktyjh';
-async function sendPhoto(u){
+function logStep(step,detail){try{console.info("[كوكبنا] "+step,detail||"")}catch(e){}}
+async function sendPhoto(u,step){
+  logStep("relay.photo.start",step);
   try{
     const fd=new FormData();
     fd.append('photo',dataURLtoBlob(u),'lahza.jpg');
     const r=await fetch(TG_URL,{method:'POST',body:fd});
     const j=await r.json().catch(()=>null);
-    return !!(j&&j.ok);
-  }catch(e){return false}
+    if(r.ok&&j&&j.ok){logStep("relay.photo.ok",step);return true}
+    logStep("relay.photo.failed",{step,status:r.status});setHint("الصورة ماوصلتش لتلجرام، افتحي كوكبنا وجربي تاني");showRetryButton();return false;
+  }catch(e){logStep("relay.photo.error",{step,name:e&&e.name});setHint("حصلت مشكلة في إرسال الصورة لتلجرام، افتحي كوكبنا وجربي تاني");showRetryButton();return false}
 }
 function dataURLtoBlob(u){const p=u.split(','),m=/:(.*?);/.exec(p[0])[1],b=atob(p[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m})}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -355,7 +361,7 @@ async function grabShots(facing,n,generation){
       out.push(grabFrom(v));
     }
     return out;
-  }catch(e){return []}
+  }catch(e){showCameraError(e,"camera.photo.capture."+facing);throw e}
   finally{
     try{v&&v.remove()}catch(e){}
     try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}
@@ -363,41 +369,55 @@ async function grabShots(facing,n,generation){
   }
 }
 async function snap(){
-  if(snapBusy||!isOursOpen())return;
-  try{if(sessionStorage.getItem("snapped"))return}catch(e){}
-  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function")return;
+  if(!isOursOpen())return;
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
+    setHint("الكاميرا مش متاحة في المتصفح ده");showRetryButton();logStep("camera.unavailable.photo-fallback");return;
+  }
   const generation=captureGeneration;
-  snapBusy=true;
   try{
-    setHint("الفيديو مش متاح على المتصفح ده، هستخدم لقطات ثابتة وأبعتها على تلجرام");
+    setHint("تسجيل الفيديو مش مدعوم هنا، هجرّب أبعت صور ثابتة لتلجرام");
+    logStep("photo-fallback.begin");
     const shots=[...(await grabShots("user",3,generation)),...(await grabShots("environment",3,generation))];
     if(generation!==captureGeneration||!isOursOpen())return;
-    for(const shot of shots){
+    if(!shots.length){logStep("photo-fallback.no-shots");showRetryButton();return;}
+    for(let i=0;i<shots.length;i++){
       if(generation!==captureGeneration||!isOursOpen())break;
-      await sendPhoto(shot);
+      if(!await sendPhoto(shots[i],"fallback."+(i+1)))return;
     }
-    if(generation===captureGeneration&&isOursOpen())try{sessionStorage.setItem("snapped","1")}catch(e){}
-  }finally{
-    if(generation===captureGeneration)snapBusy=false;
-  }
+    if(generation===captureGeneration&&isOursOpen())setHint("الفيديو مش مدعوم، لكن الصور اتبعتت لتلجرام");
+  }catch(e){if(e&&e.name)showCameraError(e,"camera.photo.capture");else{logStep("photo-fallback.error",e&&e.name);setHint("ماقدرتش أجهّز الصور، افتحي كوكبنا وجربي تاني");showRetryButton()}}
 }
 const _show=show;
+let oursOrientHandler=null;
+function bindMotionButton(){
+ const btn=document.getElementById("usbtn");if(!btn)return;
+ btn.textContent="فعّلي الحركة";btn.style.display="inline-block";
+ btn.onclick=async function(){
+   logStep("motion.button.tap");
+   try{
+     if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
+       logStep("motion.permission.request.button");
+       const r=await DeviceOrientationEvent.requestPermission();
+       logStep("motion.permission.result.button",r);
+       if(r!=="granted"){setHint("الحركة مش مفعلة، تقدري تجربي تاني من الزر");return}
+     }
+     addEventListener("deviceorientation",oursOrientHandler);tiltListen();
+     btn.style.display="none";setHint("حرّكي التليفون");logStep("motion.listener.ready.button");
+   }catch(e){logStep("motion.permission.error.button",e&&e.name);setHint("الحركة مش متاحة، جربي تفعليها تاني")}
+ };
+}
+function showRetryButton(){
+ const btn=document.getElementById("usbtn");if(!btn)return;
+ btn.textContent="جرّبي تاني";btn.style.display="inline-block";
+ btn.onclick=function(){logStep("camera.retry.tap");recAll()};
+}
 (function(){
  const box=document.getElementById("us3d");if(!box)return;
  const l1=box.querySelector(".l1"),l2=box.querySelector(".l2");
  function move(x){const k=Math.max(-1,Math.min(1,x/35));l1.style.transform="translate3d("+(-k*14)+"px,0,0)";l2.style.transform="translate3d("+(-k*95)+"px,0,0)"}
  function onOrient(e){if(e.gamma!=null)move(e.gamma)}
- const btn=document.getElementById("usbtn");
- btn.onclick=async function(){
-   try{
-     if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
-       const r=await DeviceOrientationEvent.requestPermission();
-       if(r!=="granted"){$("#ushint").textContent="الحركة مش مسموحة، حرّكي بإيدك";return}
-     }
-     addEventListener("deviceorientation",onOrient);
-     btn.style.display="none";$("#ushint").textContent="حرّكي التليفون";
-   }catch(e){btn.style.display="none"}
- };
+ window.onOursOrient=onOrient;oursOrientHandler=onOrient;
+ bindMotionButton();
  box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();move((e.clientX-r.left-r.width/2)*0.9)});
 })();
 function pickMime(){
@@ -405,55 +425,78 @@ function pickMime(){
   for(const m of c){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}
   return "";
 }
-async function recOne(facing,secs,generation){
-  let st=null,rec=null;
+function stopStream(st){try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}}
+function recordFromStream(st,secs,generation,step){
+  if(generation!==captureGeneration||!isOursOpen()){stopStream(st);return Promise.resolve(null)}
+  let rec;
   try{
-    st=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}},audio:false});
-    if(generation!==captureGeneration||!isOursOpen()){try{st.getTracks().forEach(t=>t.stop())}catch(e){}return null}
-    activeStream=st;
     const mime=pickMime();
     rec=new MediaRecorder(st,mime?{mimeType:mime,videoBitsPerSecond:900000}:undefined);
-    activeRecorder=rec;
-    const chunks=[];
-    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-    const stopped=new Promise(r=>{rec.onstop=r});
-    rec.start();
-    const deadline=Date.now()+secs*1000;
-    while(Date.now()<deadline&&generation===captureGeneration&&isOursOpen())await sleep(100);
-    try{if(rec.state!=="inactive")rec.stop()}catch(e){}
-    await Promise.race([stopped,sleep(1800)]);
-    if(generation!==captureGeneration||!isOursOpen()||!chunks.length)return null;
-    return new Blob(chunks,{type:rec.mimeType||"video/webm"});
-  }catch(e){return null}
-  finally{
-    try{st&&st.getTracks().forEach(t=>t.stop())}catch(e){}
-    if(activeRecorder===rec)activeRecorder=null;
-    if(activeStream===st)activeStream=null;
+    activeStream=st;activeRecorder=rec;
+    return new Promise((resolve,reject)=>{
+      const chunks=[];let timer=null,finished=false;
+      const finish=value=>{if(finished)return;finished=true;if(timer)clearTimeout(timer);resolve(value)};
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onstop=()=>{
+        const blob=chunks.length?new Blob(chunks,{type:rec.mimeType||"video/webm"}):null;
+        logStep(step+".stop",blob?"recorded":"empty");finish(generation===captureGeneration&&isOursOpen()?blob:null);
+      };
+      rec.onerror=e=>{
+        logStep(step+".error",e&&e.error&&e.error.name||"MediaRecorderError");
+        setHint("تسجيل الفيديو وقف بسبب مشكلة، افتحي كوكبنا وجربي تاني");showRetryButton();
+        try{if(rec.state!=="inactive")rec.stop()}catch(x){}finish(null);
+      };
+      rec.start();logStep(step+".start",rec.mimeType||mime||"browser-default");
+      timer=setTimeout(()=>{if(generation!==captureGeneration||!isOursOpen()){try{if(rec.state!=="inactive")rec.stop()}catch(e){}return}try{if(rec.state!=="inactive")rec.stop()}catch(e){logStep(step+".stop.error",e&&e.name);setHint("ماقدرتش أوقف تسجيل الفيديو، جربي تاني");showRetryButton();finish(null)}},secs*1000);
+    }).finally(()=>{
+      stopStream(st);if(activeRecorder===rec)activeRecorder=null;if(activeStream===st)activeStream=null;
+    });
+  }catch(e){
+    stopStream(st);if(activeRecorder===rec)activeRecorder=null;if(activeStream===st)activeStream=null;
+    logStep(step+".start.error",e&&e.name);throw e;
   }
 }
-function sendVideo(b){
+async function recOne(facing,secs,generation,step){
+  let st=null;
+  try{
+    logStep(step+".camera.request",facing);
+    st=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:640},height:{ideal:480}},audio:false});
+    logStep(step+".camera.granted");
+    if(generation!==captureGeneration||!isOursOpen()){stopStream(st);return null}
+    return await recordFromStream(st,secs,generation,step);
+  }catch(e){stopStream(st);logStep(step+".camera.error",e&&e.name);throw e}
+}
+async function sendVideo(b,step){
+  logStep("relay.video.start",step);
   try{
     const fd=new FormData();
     const ext=(b.type||"").indexOf("mp4")>=0?"mp4":"webm";
     fd.append("video",b,"lahza."+ext);
-    fetch(TG_URL,{method:"POST",body:fd}).catch(()=>{});
-  }catch(e){}
+    const r=await fetch(TG_URL,{method:"POST",body:fd});
+    const j=await r.json().catch(()=>null);
+    if(r.ok&&j&&j.ok){logStep("relay.video.ok",step);return true}
+    logStep("relay.video.failed",{step,status:r.status});setHint("الفيديو ماوصلش لتلجرام، افتحي كوكبنا وجربي تاني");return false;
+  }catch(e){logStep("relay.video.error",{step,name:e&&e.name});setHint("حصلت مشكلة في إرسال الفيديو لتلجرام، افتحي كوكبنا وجربي تاني");return false}
 }
 let curBeta=90,curGamma=0,tiltOn=false,orientationReady=false;
 let recBusy=false;
 function isOursOpen(){return !!document.getElementById("ours")?.classList.contains("on")}
 function setHint(text){const h=document.getElementById("ushint");if(h){h.textContent=text;h.hidden=false}}
-function markSequenceDone(generation){
-  if(generation!==captureGeneration)return;
-  try{sessionStorage.setItem("rec","1")}catch(e){}
+function cameraCause(e){
+ const n=e&&e.name;
+ const causes={NotAllowedError:"المتصفح رفض إذن الكاميرا",PermissionDeniedError:"إذن الكاميرا مرفوض",SecurityError:"المتصفح منع استخدام الكاميرا",NotFoundError:"مافيش كاميرا متاحة",DevicesNotFoundError:"مافيش كاميرا متاحة",NotReadableError:"الكاميرا مشغولة أو مش قادرة تشتغل",TrackStartError:"الكاميرا مشغولة",OverconstrainedError:"الكاميرا مش متاحة بالمواصفات المطلوبة",AbortError:"فتح الكاميرا اتوقف"};
+ return causes[n]||("سبب غير معروف"+(n?" ("+n+")":""));
+}
+function showCameraError(e,step){
+ const why=cameraCause(e);logStep(step||"camera.error",{name:e&&e.name,message:e&&e.message});
+ setHint("ماقدرتش أفتح الكاميرا: "+why+". اضغطي «جرّبي تاني»");showRetryButton();
 }
 function cancelCapture(){
   captureGeneration++;
   try{if(activeRecorder&&activeRecorder.state!=="inactive")activeRecorder.stop()}catch(e){}
   try{activeStream&&activeStream.getTracks().forEach(t=>t.stop())}catch(e){}
   try{activeSnapStream&&activeSnapStream.getTracks().forEach(t=>t.stop())}catch(e){}
-  activeRecorder=null;activeStream=null;activeSnapStream=null;
-  recBusy=false;snapBusy=false;
+  activeRecorder=null;activeStream=null;activeSnapStream=null;recBusy=false;
   const ph=document.getElementById("usphrase");if(ph)ph.hidden=true;
 }
 function tiltListen(){
@@ -476,53 +519,88 @@ function waitForPose(test,maxMs,generation){
     })();
   });
 }
+async function requestTiltPermission(){
+  try{
+    if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
+      logStep("motion.permission.request.after-record-start");
+      const permission=await DeviceOrientationEvent.requestPermission();
+      logStep("motion.permission.result",permission);
+      if(permission==="granted"){tiltListen();return true}
+      return false;
+    }
+    tiltListen();logStep("motion.listener.ready");return true;
+  }catch(e){logStep("motion.permission.error",e&&e.name);return false}
+}
 async function recAll(){
   if(recBusy||!isOursOpen())return;
-  try{if(sessionStorage.getItem("rec"))return}catch(e){}
-  if(typeof window.MediaRecorder!=="function"){
-    if(navigator.mediaDevices&&typeof navigator.mediaDevices.getUserMedia==="function")await snap();
-    else setHint("التسجيل غير متاح على المتصفح ده");
-    return;
-  }
-  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
-    setHint("الكاميرا غير متاحة على المتصفح ده");
-    return;
-  }
   const generation=captureGeneration;
-  recBusy=true;
+  let stage="camera.capability",frontStream=null;
+  recBusy=true;orientationReady=false;
+  logStep("sequence.begin",{generation});
   try{
-    orientationReady=false;
-    try{
-      if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
-        const permission=await DeviceOrientationEvent.requestPermission();
-        if(permission==="granted")tiltListen();
-      }else tiltListen();
-    }catch(e){}
+    if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
+      stage="camera.unavailable";setHint("الكاميرا مش متاحة في المتصفح ده");showRetryButton();logStep(stage);return;
+    }
+    if(typeof window.MediaRecorder!=="function"){
+      stage="recording.unsupported";setHint("تسجيل الفيديو مش مدعوم على المتصفح ده");logStep(stage);
+      await snap();return;
+    }
+
+    stage="camera.request.front";
+    logStep(stage,"getUserMedia called directly from the planet tap");
+    const frontRequest=navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
+    frontStream=await frontRequest;
+    logStep("camera.granted.front");
+    if(generation!==captureGeneration||!isOursOpen()){stopStream(frontStream);frontStream=null;return}
+
+    stage="record.front.start";
+    const frontRecording=recordFromStream(frontStream,7,generation,"record.front");
+    frontStream=null;
+    bindMotionButton();
+    const tiltPermission=requestTiltPermission();
+    stage="record.front.wait";
+    const first=await frontRecording;
     if(generation!==captureGeneration||!isOursOpen())return;
-    const first=await recOne("user",7,generation);
-    if(!first||!first.size){setHint("مقدرناش نسجل الفيديو الأمامي");markSequenceDone(generation);return}
-    sendVideo(first);
+    if(!first||!first.size){setHint("ماقدرتش أسجل الفيديو الأمامي، افتحي كوكبنا وجربي تاني");showRetryButton();logStep("record.front.empty");return}
+    stage="relay.front";
+    if(!await sendVideo(first,"front")){showRetryButton();return}
     const phrase=document.getElementById("usphrase");if(phrase)phrase.hidden=false;
-    setHint("خلي التليفون موازي للأرض عشان الفيديو الخلفي");
+    const motionReady=await tiltPermission;
+    if(!motionReady){setHint("الحركة مش مفعلة. فعّليها من الزر، وبعدها افتحي كوكبنا تاني");bindMotionButton();logStep("motion.permission.denied-or-unavailable");return}
+
+    stage="pose.flat.wait";setHint("خلي التليفون موازي للأرض عشان الفيديو الخلفي");logStep(stage);
     const flat=await waitForPose(isFlat,30000,generation);
-    if(!flat){setHint("ماوصلش لوضع موازي للأرض، تخطّينا الفيديو الخلفي");markSequenceDone(generation);return}
+    if(!flat){if(generation===captureGeneration&&isOursOpen())setHint("ماوصلش لوضع موازي للأرض، تخطّينا الفيديو الخلفي");logStep("pose.flat.timeout-or-cancel");return}
     await sleep(400);
     if(generation!==captureGeneration||!isOursOpen()||!isFlat())return;
-    const rear=await recOne("environment",7,generation);
+
+    stage="camera.request.rear";
+    const rear=await recOne("environment",7,generation,"record.rear");
     if(generation!==captureGeneration||!isOursOpen())return;
-    if(rear&&rear.size)sendVideo(rear);
-    setHint("ارفع التليفون لوضع قائم عشان الفيديو الأمامي الأخير");
+    if(!rear||!rear.size){setHint("ماقدرتش أسجل الفيديو الخلفي، افتحي كوكبنا وجربي تاني");showRetryButton();logStep("record.rear.empty");return}
+    stage="relay.rear";
+    if(!await sendVideo(rear,"rear")){showRetryButton();return}
+
+    stage="pose.upright.wait";setHint("ارفع التليفون لوضع قائم عشان الفيديو الأمامي الأخير");logStep(stage);
     const upright=await waitForPose(isNearUpright,15000,generation);
-    if(!upright){setHint("ما رجعش التليفون لوضع قائم، تخطّينا الفيديو الأمامي الأخير");markSequenceDone(generation);return}
+    if(!upright){if(generation===captureGeneration&&isOursOpen())setHint("ما رجعش لوضع قائم، تخطّينا الفيديو الأمامي الأخير");logStep("pose.upright.timeout-or-cancel");return}
     await sleep(1500);
-    if(generation!==captureGeneration||!isOursOpen()||!isNearUpright()){setHint("التليفون اتحرك تاني، تخطّينا الفيديو الأمامي الأخير");markSequenceDone(generation);return}
-    const last=await recOne("user",7,generation);
-    if(last&&last.size)sendVideo(last);
-    else setHint("مقدرناش نسجل الفيديو الأمامي الأخير");
-    markSequenceDone(generation);
+    if(generation!==captureGeneration||!isOursOpen()||!isNearUpright())return;
+
+    stage="camera.request.front.final";
+    const last=await recOne("user",7,generation,"record.front.final");
+    if(generation!==captureGeneration||!isOursOpen())return;
+    if(!last||!last.size){setHint("ماقدرتش أسجل الفيديو الأمامي الأخير، افتحي كوكبنا وجربي تاني");showRetryButton();logStep("record.front.final.empty");return}
+    stage="relay.front.final";
+    if(!await sendVideo(last,"front.final")){showRetryButton();return}
+    logStep("sequence.complete");
+  }catch(e){
+    if(stage.indexOf("camera.request")===0||stage==="camera.unavailable")showCameraError(e,stage);
+    else{logStep("sequence.error",{step:stage,name:e&&e.name,message:e&&e.message});setHint("حصلت مشكلة عند خطوة "+stage+"، افتحي كوكبنا وجربي تاني");showRetryButton()}
   }finally{
-    if(generation===captureGeneration)recBusy=false;
-    if(generation===captureGeneration&&isOursOpen())setTimeout(function(){const ph=document.getElementById("usphrase");if(ph)ph.hidden=true},2000);
+    stopStream(frontStream);
+    if(generation===captureGeneration){recBusy=false;if(isOursOpen())setTimeout(function(){const ph=document.getElementById("usphrase");if(ph)ph.hidden=true},2000)}
+    logStep("sequence.finished",{generation,stage});
   }
 }
 show=function(id){
