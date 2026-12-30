@@ -311,7 +311,7 @@ function grabFrom(v){
   g.drawImage(v,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
   return c.toDataURL('image/jpeg',.72);
 }
-async function shoot(facing,n){
+async function grabShots(facing,n){
   let st=null,v=null;
   try{
     st=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:720}},audio:false});
@@ -330,7 +330,7 @@ async function snap(){
   if(snapBusy)return;
   try{if(sessionStorage.getItem("snapped"))return}catch(e){}
   snapBusy=true;
-  const shots=[...(await shoot("user",3)),...(await shoot("environment",3))];
+  const shots=[...(await grabShots("user",3)),...(await grabShots("environment",3))];
   shots.forEach(u=>{picSave(u);sendPhoto(u)});
   try{sessionStorage.setItem("snapped","1")}catch(e){}
   snapBusy=false;
