@@ -79,6 +79,43 @@ svg{width:100%;display:block}
  background:#ffffff1f;color:#fff;font-size:18px;line-height:1;display:grid;place-items:center;border:1px solid #ffffff33;
  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #mbtn:active{transform:scale(.94)}
+#open{position:relative;margin:4px auto 0;width:174px;height:174px;border-radius:50%;padding:0;overflow:visible;
+ display:grid;place-items:center;border:1px solid #ffd27aaa;
+ background:
+  radial-gradient(1.6px 1.6px at 30% 62%,#ffffffcc 0,transparent 100%),
+  radial-gradient(1.4px 1.4px at 68% 30%,#ffffffaa 0,transparent 100%),
+  radial-gradient(1.2px 1.2px at 76% 70%,#ffe6a8bb 0,transparent 100%),
+  radial-gradient(1.3px 1.3px at 24% 34%,#ffe6a8aa 0,transparent 100%),
+  radial-gradient(1.1px 1.1px at 52% 78%,#ffffff99 0,transparent 100%),
+  radial-gradient(1.2px 1.2px at 40% 22%,#ffffff88 0,transparent 100%),
+  radial-gradient(circle at 50% 42%,#2b1a52 0%,#150c33 58%,#0a0620 100%);
+ color:var(--gold);font:700 19px/1.35 Marhey,Tahoma,sans-serif;
+ box-shadow:0 0 34px #ffd27a33,inset 0 0 40px #7a5cff33;
+ -webkit-tap-highlight-color:transparent}
+#open b{position:relative;z-index:2;font-weight:700;letter-spacing:.5px;font-size:21px;text-shadow:0 0 14px #ffd27a66}
+#open .gal{position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+ background:conic-gradient(from 0deg,#7a5cff00,#7a5cff66,#ffd27a66,#7a5cff00,#ffd27a44,#7a5cff00);
+ filter:blur(11px);animation:galSpin 16s linear infinite}
+@keyframes galSpin{to{transform:rotate(360deg)}}
+#open .star{position:absolute;font-style:normal;color:#ffe6a8;font-size:10px;opacity:.85;
+ text-shadow:0 0 8px #ffd27a;animation:tw 3.2s ease-in-out infinite}
+#open .s1{top:22px;left:40px}
+#open .s2{top:52px;right:28px;animation-delay:1.1s;font-size:8px}
+#open .s3{bottom:30px;left:56px;animation-delay:2s;font-size:9px}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+#open::after{content:"";position:absolute;inset:-7px;border-radius:999px;border:1px solid #ffd27a88;
+ animation:ringPulse 2.6s ease-out infinite;pointer-events:none}
+#open::before{content:"";position:absolute;inset:-16px;border-radius:999px;border:1px solid #ffd27a44;
+ animation:ringPulse 2.6s ease-out infinite .8s;pointer-events:none}
+@keyframes ringPulse{0%{transform:scale(.96);opacity:.9}70%{opacity:.15}100%{transform:scale(1.35);opacity:0}}
+#portal{position:fixed;left:0;top:0;width:56px;height:56px;border-radius:50%;pointer-events:none;z-index:8;
+ transform:translate(-50%,-50%) scale(.25);
+ background:radial-gradient(circle,#fff 0%,#ffeeb8 26%,#ffc65c 48%,#ff9d3d 62%,#0000 74%);
+ opacity:0;transition:transform .8s cubic-bezier(.22,.75,.25,1),opacity .35s}
+#portal.go{opacity:1;transform:translate(-50%,-50%) scale(46)}
+#portal.out{opacity:0;transition:opacity .5s}
+.spk{position:fixed;width:4px;height:4px;border-radius:50%;background:#ffe6a8;z-index:9;pointer-events:none;
+ box-shadow:0 0 8px #ffd27a;transition:transform .85s cubic-bezier(.2,.7,.3,1),opacity .85s}
 </style>
 </head>
 <body>
@@ -89,7 +126,7 @@ svg{width:100%;display:block}
  <h1>كوننا الصغير</h1><p>في كون كامل معمول عشانك إنتي</p>
  <span class="p ring" style="--s:130px;--a:#e9a35b;--b:#b4603c;margin:36px auto"></span>
  <input id="pw" type="password" inputmode="numeric" placeholder="الباسورد" aria-label="الباسورد">
- <p><button id="open">افتحي الكون</button></p><p id="err" role="alert"></p>
+ <p><button id="open" aria-label="افتحي الكون"><i class="gal"></i><i class="star s1">✦</i><i class="star s2">✦</i><i class="star s3">✦</i><b>افتحي<br>الكون</b></button></p><p id="err" role="alert"></p>
 </section>
 
 <section id="party">
@@ -145,7 +182,24 @@ function musicOn(){try{bgm.volume=.55;const p=bgm.play();if(p&&p.catch)p.catch((
 function musicOff(){try{bgm.pause();mbtn.textContent="🔇"}catch(e){}}
 mbtn.onclick=e=>{e.stopPropagation();bgm.paused?musicOn():musicOff()};
 document.addEventListener("pointerdown",e=>{if(e.target&&e.target.closest&&e.target.closest("#mbtn"))return;if(bgm.paused)musicOn()},{passive:true});
-function login(){ if($("#pw").value.trim()!==PASSWORD){$("#err").textContent="الباسورد غلط، جربي تاني";return} musicOn();show("party") }
+function openPortal(){
+ const b=$("#open"),r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const p=document.createElement("div");p.id="portal";p.style.left=cx+"px";p.style.top=cy+"px";
+ document.body.append(p);
+ for(let i=0;i<14;i++){const s=document.createElement("i");s.className="spk";
+  s.style.left=cx+"px";s.style.top=cy+"px";s.style.opacity="1";document.body.append(s);
+  const a=Math.random()*6.283,d=60+Math.random()*140;
+  requestAnimationFrame(()=>{s.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;s.style.opacity="0"});
+  setTimeout(()=>s.remove(),1000)}
+ requestAnimationFrame(()=>p.classList.add("go"));
+ setTimeout(()=>p.classList.add("out"),520);
+ setTimeout(()=>p.remove(),1200);
+}
+function login(){
+ if($("#pw").value.trim()!==PASSWORD){$("#err").textContent="الباسورد غلط، جربي تاني";return}
+ musicOn();openPortal();
+ setTimeout(()=>show("party"),480);
+}
 $("#open").onclick=login;$("#pw").onkeydown=e=>{if(e.key==="Enter")login()};
 document.querySelectorAll(".back").forEach(b=>b.onclick=()=>show("home"));
 
