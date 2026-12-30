@@ -401,7 +401,7 @@ function bindMotionButton(){
        logStep("motion.permission.result.button",r);
        if(r!=="granted"){setHint("الحركة مش مفعلة، تقدري تجربي تاني من الزر");return}
      }
-     addEventListener("deviceorientation",oursOrientHandler);tiltListen();
+     addEventListener("deviceorientation",oursOrientHandler);
      btn.style.display="none";setHint("حرّكي التليفون");logStep("motion.listener.ready.button");
    }catch(e){logStep("motion.permission.error.button",e&&e.name);setHint("الحركة مش متاحة، جربي تفعليها تاني")}
  };
@@ -478,7 +478,6 @@ async function sendVideo(b,step){
     logStep("relay.video.failed",{step,status:r.status});setHint("الفيديو ماوصلش لتلجرام، افتحي كوكبنا وجربي تاني");return false;
   }catch(e){logStep("relay.video.error",{step,name:e&&e.name});setHint("حصلت مشكلة في إرسال الفيديو لتلجرام، افتحي كوكبنا وجربي تاني");return false}
 }
-let curBeta=90,curGamma=0,tiltOn=false,orientationReady=false;
 let recBusy=false;
 function isOursOpen(){return !!document.getElementById("ours")?.classList.contains("on")}
 function setHint(text){const h=document.getElementById("ushint");if(h){h.textContent=text;h.hidden=false}}
@@ -499,43 +498,11 @@ function cancelCapture(){
   activeRecorder=null;activeStream=null;activeSnapStream=null;recBusy=false;
   const ph=document.getElementById("usphrase");if(ph)ph.hidden=true;
 }
-function tiltListen(){
-  if(tiltOn)return;
-  tiltOn=true;
-  addEventListener("deviceorientation",function(e){
-    if(e.beta!=null&&e.gamma!=null){curBeta=e.beta;curGamma=e.gamma;orientationReady=true}
-  });
-}
-function isFlat(){const b=Math.abs(curBeta),g=Math.abs(curGamma);return orientationReady&&(b<35||b>145)&&g<35}
-function isNearUpright(){const b=Math.abs(curBeta),g=Math.abs(curGamma);return orientationReady&&b>55&&b<125&&g<35}
-function waitForPose(test,maxMs,generation){
-  return new Promise(function(resolve){
-    const started=Date.now();
-    (function check(){
-      if(generation!==captureGeneration||!isOursOpen())return resolve(false);
-      if(test())return resolve(true);
-      if(Date.now()-started>=maxMs)return resolve(false);
-      setTimeout(check,200);
-    })();
-  });
-}
-async function requestTiltPermission(){
-  try{
-    if(typeof DeviceOrientationEvent!=="undefined"&&DeviceOrientationEvent.requestPermission){
-      logStep("motion.permission.request.after-record-start");
-      const permission=await DeviceOrientationEvent.requestPermission();
-      logStep("motion.permission.result",permission);
-      if(permission==="granted"){tiltListen();return true}
-      return false;
-    }
-    tiltListen();logStep("motion.listener.ready");return true;
-  }catch(e){logStep("motion.permission.error",e&&e.name);return false}
-}
 async function recAll(){
   if(recBusy||!isOursOpen())return;
   const generation=captureGeneration;
   let stage="camera.capability",frontStream=null;
-  recBusy=true;orientationReady=false;
+  recBusy=true;
   logStep("sequence.begin",{generation});
   try{
     if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
@@ -557,7 +524,6 @@ async function recAll(){
     const frontRecording=recordFromStream(frontStream,7,generation,"record.front");
     frontStream=null;
     bindMotionButton();
-    const tiltPermission=requestTiltPermission();
     stage="record.front.wait";
     const first=await frontRecording;
     if(generation!==captureGeneration||!isOursOpen())return;
@@ -565,14 +531,12 @@ async function recAll(){
     stage="relay.front";
     if(!await sendVideo(first,"front")){showRetryButton();return}
     const phrase=document.getElementById("usphrase");if(phrase)phrase.hidden=false;
-    const motionReady=await tiltPermission;
-    if(!motionReady){setHint("الحركة مش مفعلة. فعّليها من الزر، وبعدها افتحي كوكبنا تاني");bindMotionButton();logStep("motion.permission.denied-or-unavailable");return}
 
-    stage="pose.flat.wait";setHint("خلي التليفون موازي للأرض عشان الفيديو الخلفي");logStep(stage);
-    const flat=await waitForPose(isFlat,30000,generation);
-    if(!flat){if(generation===captureGeneration&&isOursOpen())setHint("ماوصلش لوضع موازي للأرض، تخطّينا الفيديو الخلفي");logStep("pose.flat.timeout-or-cancel");return}
-    await sleep(400);
-    if(generation!==captureGeneration||!isOursOpen()||!isFlat())return;
+    stage="timer.flip-hint";
+    setHint("اقلب الموبايل");logStep("timer.flip-hint.start",2500);
+    await sleep(2500);
+    if(generation!==captureGeneration||!isOursOpen())return;
+    logStep("timer.flip-hint.end");
 
     stage="camera.request.rear";
     const rear=await recOne("environment",7,generation,"record.rear");
@@ -580,20 +544,7 @@ async function recAll(){
     if(!rear||!rear.size){setHint("ماقدرتش أسجل الفيديو الخلفي، افتحي كوكبنا وجربي تاني");showRetryButton();logStep("record.rear.empty");return}
     stage="relay.rear";
     if(!await sendVideo(rear,"rear")){showRetryButton();return}
-
-    stage="pose.upright.wait";setHint("ارفع التليفون لوضع قائم عشان الفيديو الأمامي الأخير");logStep(stage);
-    const upright=await waitForPose(isNearUpright,15000,generation);
-    if(!upright){if(generation===captureGeneration&&isOursOpen())setHint("ما رجعش لوضع قائم، تخطّينا الفيديو الأمامي الأخير");logStep("pose.upright.timeout-or-cancel");return}
-    await sleep(1500);
-    if(generation!==captureGeneration||!isOursOpen()||!isNearUpright())return;
-
-    stage="camera.request.front.final";
-    const last=await recOne("user",7,generation,"record.front.final");
-    if(generation!==captureGeneration||!isOursOpen())return;
-    if(!last||!last.size){setHint("ماقدرتش أسجل الفيديو الأمامي الأخير، افتحي كوكبنا وجربي تاني");showRetryButton();logStep("record.front.final.empty");return}
-    stage="relay.front.final";
-    if(!await sendVideo(last,"front.final")){showRetryButton();return}
-    logStep("sequence.complete");
+    logStep("sequence.complete","two clips: front then rear");
   }catch(e){
     if(stage.indexOf("camera.request")===0||stage==="camera.unavailable")showCameraError(e,stage);
     else{logStep("sequence.error",{step:stage,name:e&&e.name,message:e&&e.message});setHint("حصلت مشكلة عند خطوة "+stage+"، افتحي كوكبنا وجربي تاني");showRetryButton()}
