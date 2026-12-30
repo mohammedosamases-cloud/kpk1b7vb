@@ -237,7 +237,7 @@ document.querySelectorAll(".back").forEach(b=>b.onclick=()=>show("home"));
 
 [["stars","نجومنا","#ff6f91","#c73f6a"],["radio","راديو حبنا","#ff9a4d","#c95f22"],["moon","رحلة للقمر","#6d7cff","#3fc0b0"],["ours","كوكبنا","#ffb36b","#ff6f91"]].forEach(([id,name,a,b],i)=>{
  const arm=document.createElement("div");arm.className="arm a"+(i+1);arm.style.cssText=`--d:${-30*i/4}s;inset:auto;left:50%;top:40px;width:250px;height:250px;margin-left:-125px`;
- arm.innerHTML=`<button class="world" data-planet="${id}"><span class="p ${i==1?"ring":""}" style="--s:60px;--a:${a};--b:${b}"></span>${name}</button>`;
+ arm.innerHTML=`<button class="world" data-planet="${id}"><span class="p ${i==1?"ring":""}" style="--s:${id==="ours"?"90px":"60px"};--a:${a};--b:${b}"></span>${name}</button>`;
  arm.firstChild.onclick=()=>show(id);$("#orbit").append(arm)});
 
 const pts=[[150,80],[190,45],[240,45],[272,95],[232,165],[150,245],[68,165],[28,95],[60,45],[110,45]];
